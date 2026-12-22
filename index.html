@@ -49,6 +49,7 @@ input.pw:focus,#q:focus,#bmlabel:focus,#foldlabel:focus{border-color:var(--acc);
 ::placeholder{color:var(--mute)}
 .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#8b5cf6,#38bdf8);display:grid;place-items:center;color:#fff;flex:none}
 .logo.lg{width:40px;height:40px}
+.logo svg{width:80%;height:80%;fill:currentColor}
 /* lock */
 #lock{min-height:100%;display:grid;place-items:center;padding:16px;background-color:var(--bg);background-image:radial-gradient(600px 300px at 50% -10%,#8b5cf633,transparent)}
 #lock form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;animation:fade .2s}
@@ -192,7 +193,7 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(6px)}
 <body>
 <section id="lock" class="hidden">
  <form id="lockform" autocomplete="off">
-  <div class="hd"><div class="logo lg"><svg class="i" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h1>Bunny Journal</h1></div>
+  <div class="hd"><div class="logo lg"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill-rule="evenodd" d="M128 112C174.39 112 212 142.89 212 181C212 219.11 174.39 250 128 250C81.61 250 44 219.11 44 181C44 142.89 81.61 112 128 112ZM122 94C102 95 78 99 52 102C45 103 41 99 41 92L41 20C41 13 45 9 52 8C78 5 104 11 122 26ZM134 94L134 26C152 11 178 5 204 8C211 9 215 13 215 20L215 92C215 99 211 103 204 102C178 99 154 95 134 94ZM96 163C89.37 163 84 169.27 84 177C84 184.73 89.37 191 96 191C102.63 191 108 184.73 108 177C108 169.27 102.63 163 96 163ZM160 163C153.37 163 148 169.27 148 177C148 184.73 153.37 191 160 191C166.63 191 172 184.73 172 177C172 169.27 166.63 163 160 163ZM118.34 199.82Q117.85 198.02 116.23 197.09Q114.61 196.17 112.82 196.66Q111.02 197.15 110.09 198.77Q109.17 200.39 109.66 202.18Q111.24 207.97 117.07 211.14Q121.87 213.75 128 213.75Q134.13 213.75 138.93 211.14Q144.76 207.97 146.34 202.18Q146.83 200.39 145.91 198.77Q144.98 197.15 143.18 196.66Q141.39 196.17 139.77 197.09Q138.15 198.02 137.66 199.82Q136.31 204.75 128 204.75Q119.69 204.75 118.34 199.82Z"/></svg></div><h1>Bunny Journal</h1></div>
   <p id="hint"></p>
   <input type="text" class="pw" id="pw" name="bj-key" placeholder="Password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore="true" data-form-type="other" autofocus>
   <input type="text" class="pw hidden" id="pw2" name="bj-key2" placeholder="Repeat password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore="true" data-form-type="other">
@@ -204,7 +205,7 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(6px)}
 <div id="app" class="hidden">
  <header>
   <button id="entToggle" class="icon" aria-label="Entries" title="Entries"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div class="ttl"><h1>Bunny Journal</h1><div id="last"></div></div></div>
+  <div class="brand"><div class="logo"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill-rule="evenodd" d="M128 112C174.39 112 212 142.89 212 181C212 219.11 174.39 250 128 250C81.61 250 44 219.11 44 181C44 142.89 81.61 112 128 112ZM122 94C102 95 78 99 52 102C45 103 41 99 41 92L41 20C41 13 45 9 52 8C78 5 104 11 122 26ZM134 94L134 26C152 11 178 5 204 8C211 9 215 13 215 20L215 92C215 99 211 103 204 102C178 99 154 95 134 94ZM96 163C89.37 163 84 169.27 84 177C84 184.73 89.37 191 96 191C102.63 191 108 184.73 108 177C108 169.27 102.63 163 96 163ZM160 163C153.37 163 148 169.27 148 177C148 184.73 153.37 191 160 191C166.63 191 172 184.73 172 177C172 169.27 166.63 163 160 163ZM118.34 199.82Q117.85 198.02 116.23 197.09Q114.61 196.17 112.82 196.66Q111.02 197.15 110.09 198.77Q109.17 200.39 109.66 202.18Q111.24 207.97 117.07 211.14Q121.87 213.75 128 213.75Q134.13 213.75 138.93 211.14Q144.76 207.97 146.34 202.18Q146.83 200.39 145.91 198.77Q144.98 197.15 143.18 196.66Q141.39 196.17 139.77 197.09Q138.15 198.02 137.66 199.82Q136.31 204.75 128 204.75Q119.69 204.75 118.34 199.82Z"/></svg></div><div class="ttl"><h1>Bunny Journal</h1><div id="last"></div></div></div>
   <div class="actions">
    <div class="seg"><button id="mText" class="on">Text</button><button id="mMd">MD</button></div>
    <button id="bmtoggle" class="icon" aria-label="Bookmarks and outline" title="Bookmarks and outline"><svg class="i" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
